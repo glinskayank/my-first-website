@@ -1,0 +1,331 @@
+/* Основные стили */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffcc00;
+    text-decoration: underline;
+}
+
+main {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background: white;
+    margin-bottom: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+section:hover {
+    transform: translateY(-5px);
+}
+
+h1, h2, h3 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #2980b9;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 10px;
+}
+
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* Стили для картинок в галерее */
+.images {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.images img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.images img:hover {
+    transform: scale(1.08);
+    border-color: #3498db;
+    box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
+}
+
+/* Картинка в секции "Обо мне" */
+#about img {
+    max-width: 300px;
+    height: auto;
+    border-radius: 12px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+#about img:hover {
+    transform: scale(1.05);
+}
+
+/* Стили для списка */
+ul {
+    padding-left: 25px;
+    margin: 20px 0;
+}
+
+li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+/* Модальное окно (для увеличенных картинок) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Контейнер для навигации */
+.modal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+/* Кнопки навигации */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 20px;
+    cursor: pointer;
+    font-size: 30px;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 1002;
+}
+
+.nav-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn {
+    left: 30px;
+}
+
+.next-btn {
+    right: 30px;
+}
+
+/* Обертка для контента модального окна */
+.modal-content-wrapper {
+    max-width: 80%;
+    max-height: 90vh;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 8px;
+    animation: zoomIn 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+@keyframes zoomIn {
+    from {transform: scale(0.8);}
+    to {transform: scale(1);}
+}
+
+.close {
+    position: absolute;
+    top: 25px;
+    right: 45px;
+    color: #fff;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+    background: rgba(0,0,0,0.3);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+.close:hover {
+    color: #ffcc00;
+    background: rgba(255,255,255,0.1);
+}
+
+#caption {
+    margin: 15px auto 5px;
+    color: #fff;
+    font-size: 18px;
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+/* Счетчик картинок */
+.image-counter {
+    color: #fff;
+    font-size: 16px;
+    margin-top: 10px;
+    background: rgba(0,0,0,0.5);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .images {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .images img {
+        width: 90%;
+        height: auto;
+        max-width: 300px;
+    }
+    
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+    
+    main {
+        padding: 15px;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .close {
+        top: 15px;
+        right: 25px;
+        font-size: 35px;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .nav-btn {
+        width: 50px;
+        height: 50px;
+        padding: 15px;
+        font-size: 24px;
+    }
+    
+    .prev-btn {
+        left: 10px;
+    }
+    
+    .next-btn {
+        right: 10px;
+    }
+    
+    .modal-content-wrapper {
+        max-width: 95%;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 480px) {
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+        font-size: 20px;
+    }
+    
+    #caption {
+        font-size: 16px;
+        padding: 8px 15px;
+    }
+    
+    .image-counter {
+        font-size: 14px;
+    }
+}
